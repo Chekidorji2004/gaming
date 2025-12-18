@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ci_kells Gaming - Quiz Challenge</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff3e80;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --card-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(106, 17, 203, 0.2), transparent 50%);
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ff7e5f, var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Founder Profile */
+        .founder-section {
+        padding: 60px 0;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 20px;
+        margin: 30px 0;
+    }
+
+    .founder-title {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 40px;
+        color: var(--accent);
+    }
+
+    .founder-profile {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+    }
+
+    .founder-img {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        flex-shrink: 0;
+        border: 4px solid var(--secondary);
+    }
+
+    .founder-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .founder-info {
+        max-width: 600px;
+    }
+
+    .founder-info h3 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+        color: var(--secondary);
+    }
+
+    .founder-info h4 {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        color: var(--accent);
+    }
+
+    .founder-info p {
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.8);
+        margin-bottom: 15px;
+    }
+
+    
+
+        /* Game Categories Page */
+        .page-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin: 50px 0 30px;
+            color: var(--accent);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 0 60px;
+        }
+
+        .category-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent);
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .category-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .category-card p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .category-stats {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+        }
+
+        /* Quiz Page */
+        .quiz-container {
+            min-height: 70vh;
+            padding: 30px 0;
+        }
+
+        .quiz-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (min-width: 768px) {
+            .quiz-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+        }
+
+        .question-count {
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .timer-icon {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .timer {
+            font-size: 1rem;
+            color: var(--light);
+            font-weight: 700;
+        }
+
+        .timer.warning {
+            color: var(--warning);
+        }
+
+        .timer.danger {
+            color: var(--danger);
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        @media (min-width: 768px) {
+            .question-text {
+                font-size: 1.8rem;
+            }
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--secondary);
+        }
+
+        .option.selected {
+            background: rgba(37, 117, 252, 0.2);
+            border-color: var(--secondary);
+        }
+
+        .option.correct {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: var(--success);
+        }
+
+        .option.incorrect {
+            background: rgba(244, 67, 54, 0.2);
+            border-color: var(--danger);
+        }
+
+        .quiz-navigation {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        @media (min-width: 576px) {
+            .quiz-navigation {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 15px 0;
+            display: none;
+        }
+
+        .message.error {
+            background: rgba(244, 67, 54, 0.2);
+            border: 1px solid var(--danger);
+            color: #ff8a80;
+            display: block;
+        }
+
+        /* Results Page */
+        .results-container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .results-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 25px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (min-width: 768px) {
+            .results-card {
+                padding: 60px 40px;
+            }
+        }
+
+        .score-emoji {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .score-emoji {
+                font-size: 5rem;
+            }
+        }
+
+        .score-value {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .score-value {
+                font-size: 4rem;
+            }
+        }
+
+        .score-message {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        @media (min-width: 768px) {
+            .score-message {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+        }
+
+        .score-details {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.5;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        @media (min-width: 576px) {
+            .action-buttons {
+                flex-direction: row;
+                gap: 20px;
+            }
+        }
+
+        /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .founder-profile {
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .founder-img {
+            width: 180px;
+            height: 180px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .founder-img {
+            width: 150px;
+            height: 150px;
+        }
+        
+        .founder-info h3 {
+            font-size: 1.5rem;
+        }
+    }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Hide pages initially */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Mobile Menu */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                width: 100%;
+                background: rgba(26, 26, 46, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 15px;
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+                z-index: 999;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .nav-links a {
+                display: block;
+                padding: 12px 20px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Additional responsive fixes */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .founder-img {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+            
+            .founder-info h3 {
+                font-size: 1.5rem;
+            }
+            
+            .page-title {
+                font-size: 1.8rem;
+            }
+            
+            .category-card {
+                padding: 20px;
+            }
+            
+            .quiz-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo-container">
+                    <i class="fas fa-gamepad logo-icon"></i>
+                    <div class="logo">Ci_kells GAMING</div>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="categories">Categories</a></li>
+                    <li><a href="#" class="nav-link" data-page="quiz">Quiz</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h1>Challenge Your Mind With Exciting Quizzes!</h1>
+                <p>Kzuz Zangpo & Welcome to Ci_kells Gaming - where knowledge meets fun! Test your skills across multiple categories, compete against time, and unlock achievements. Enjoy our interactive quiz experience designed for gamers of all ages!</p>
+                <button id="start-game" class="btn">Start Playing Game</button>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="founder-section">
+                <h2 class="founder-title">Meet Our Founder</h2>
+                <div class="founder-profile">
+                    <div class="founder-img">
+                        <img src="animition myself.jpg" alt="Founder of Ci_kells Gaming">
+                    </div>
+                    <div class="founder-info">
+                        <h3>Cheki Dorji</h3>
+                        <h4>CEO & Game Designer</h4>
+                        <p>Cheki founded Ci_kells Gaming with a vision to create engaging, educational games that make learning fun. With over 20 years of experience in girl development and a passion for interactive learning, Cheki leads our team in creating innovative quiz experiences that challenge and entertain players of all ages.</p>
+                        <p>"I believe that learning should be an adventure, not a chore. That's why we've created Ci_kells Gaming - to transform knowledge into an exciting challenge!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Page -->
+    <section id="categories" class="page">
+        <div class="container">
+            <h2 class="page-title">Choose Your Quiz Category</h2>
+            <div class="categories">
+                <div class="category-card" data-category="science">
+                    <div class="category-icon">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <h3>About CEO</h3>
+                    <p>Explore more about CEO with challenging questions.</p>
+                    <div class="category-stats">
+                        <span>12 Questions</span>
+                        <span>Medium</span>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="history">
+                    <div class="category-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>Bhutan History</h3>
+                    <p>Travel through time and test your knowledge of historical events and famous figures in Bhutan.</p>
+                    <div class="category-stats">
+                        <span>10 Questions</span>
+                        <span>Simple</span>
+                    </div>
+                </div>
+                
+             <!--   <div class="category-card" data-category="movies">
+                    <div class="category-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <h3>Movies & TV</h3>
+                    <p>Are you a pop culture expert? Test your knowledge of films and TV shows.</p>
+                    <div class="category-stats">
+                        <span>10 Questions</span>
+                        <span>Easy</span>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="gaming">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Video Games</h3>
+                    <p>From retro classics to modern masterpieces, this quiz covers gaming history and trivia.</p>
+                    <div class="category-stats">
+                        <span>5 Questions</span>
+                        <span>Medium</span>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="geography">
+                    <div class="category-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3>Geography</h3>
+                    <p>Test your knowledge of countries, capitals, and landmarks from around the globe.</p>
+                    <div class="category-stats">
+                        <span>5 Questions</span>
+                        <span>Medium</span>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category="sports">
+                    <div class="category-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <h3>Sports</h3>
+                    <p>Challenge yourself with questions about sports history and legendary athletes.</p>
+                    <div class="category-stats">
+                        <span>5 Questions</span>
+                        <span>Easy</span>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Page -->
+    <section id="quiz" class="page">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-content">
+                    <div class="quiz-header">
+                        <div class="question-count">Question <span id="current-question">1</span> of <span id="total-questions">5</span></div>
+                        <div class="timer-container">
+                            <i class="fas fa-clock timer-icon"></i>
+                            <div class="timer" id="timer">15s</div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="question-text" id="question-text">Loading question...</h2>
+                    
+                    <div class="message" id="error-message">Please select an answer before proceeding!</div>
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be dynamically added here -->
+                    </div>
+                    
+                    <div class="quiz-navigation">
+                        <button id="prev-btn" class="btn" style="padding: 12px 25px; background: rgba(255, 255, 255, 0.1);">Previous</button>
+                        <button id="next-btn" class="btn" style="padding: 12px 25px;">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Page -->
+    <section id="results" class="page">
+        <div class="container">
+            <div class="results-container">
+                <div class="results-card">
+                    <div class="score-emoji" id="score-emoji">🎉</div>
+                    <div class="score-value" id="score-value">0%</div>
+                    <div class="score-message" id="score-message">Keep practicing!</div>
+                    <div class="score-details" id="score-details">You answered 0 out of 0 questions correctly.</div>
+                    <div class="action-buttons">
+                        <button id="play-again" class="btn" style="padding: 12px 25px;">Play Again</button>
+                        <button id="choose-category" class="btn" style="padding: 12px 25px; background: rgba(255, 255, 255, 0.1);">Choose Another Category</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ci_kells Gaming. All rights reserved. | Designed with ❤️ for quiz enthusiasts</p>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz data for different categories
+        const quizData = {
+            science: {
+    title: "About Me 😄",
+    questions: [
+        {
+            question: "What is my age?",
+            options: ["18", "20", "21", "25"],
+            answer: 2
+        },
+        {
+            question: "What is my height?",
+            options: ["170 cm", "171 cm", "172 cm ", "173 cm"],
+            answer: 3
+        },
+        {
+            question: "What is my favorite hobby?",
+            options: ["Eating", "Beating", "Bulffing", "Sleeping"],
+            answer: 3
+        },
+        {
+            question: "What do I enjoy doing most in my free time?",
+            options: [
+                "Watching movies",
+                "Playing games",
+                "Learning new tech",
+                "All of the above"
+            ],
+            answer: 1
+        },
+
+        {
+            question: "What do I do first after waking up?",
+            options: [
+                "Meditate peacefully",
+                "Check phone immediately",
+                "Go back to sleep",
+                "Question my life choices"
+            ],
+            answer: 1
+        },
+        {
+            question: "How dangerous is my screen time?",
+            options: [
+                "Very healthy",
+                "Slightly concerning",
+                "Doctor would be worried",
+                "Legendary level"
+            ],
+            answer: 0
+        },
+        {
+            question: "What happens when my code works on the first try?",
+            options: [
+                "I stay calm",
+                "I check it again",
+                "I celebrate silently",
+                "I assume something is wrong"
+            ],
+            answer: 2
+        },
+        {
+            question: "My reaction when I see beautiful lady?",
+            options: [
+                "Stare in awe",
+                "Ignore it",
+                "Smile and walk away",
+                "All is well'"
+            ],
+            answer: 3
+        },
+        {
+            question: "What is my true relationship with phone?",
+            options: [
+                "Just a tool",
+                "Casual user",
+                "Addicted",
+                "Can't live without its"
+            ],
+            answer: 1
+        },
+        {
+            question: "If my internet stops working, I will:",
+            options: [
+                "Stay calm",
+                "Restart router",
+                "Panic slightly",
+                "Completely lose it"
+            ],
+            answer: 2
+        },
+        {
+            question: "How do I feel when someone says 'just one small change'?",
+            options: [
+                "Happy",
+                "Confused",
+                "Suspicious",
+                "Emotionally damaged"
+            ],
+            answer: 3
+        },
+        {
+            question: "My mood depends on:",
+            options: [
+                "Sleep",
+                "Food",
+                "Money",
+                "All of the above"
+            ],
+            answer: 3
+        }
+    ]
+},
+
+            history: {
+    title: "Bhutan IQ 🇧🇹",
+    questions: [
+        {
+            question: "What is the capital city of Bhutan?",
+            options: ["Paro", "Thimphu", "Punakha", "Phuentsholing"],
+            answer: 1
+        },
+        {
+            question: "What is the national animal of Bhutan?",
+            options: ["Snow Leopard", "Takin", "Yak", "Tiger"],
+            answer: 1
+        },
+        {
+            question: "Bhutan is famous worldwide for measuring:",
+            options: [
+                "GDP (Gross Domestic Product)",
+                "HDI (Human Development Index)",
+                "GNH (Gross National Happiness)",
+                "PPP (Purchasing Power Parity)"
+            ],
+            answer: 2
+        },
+        {
+            question: "Which monastery is known as the 'Tiger’s Nest'?",
+            options: [
+                "Punakha Dzong",
+                "Tashichho Dzong",
+                "Paro Taktsang",
+                "Kurjey Lhakhang"
+            ],
+            answer: 2
+        },
+        {
+            question: "What is the national flower of Bhutan?",
+            options: [
+                "Blue Poppy",
+                "Lotus",
+                "Rhododendron",
+                "Orchid"
+            ],
+            answer: 0
+        },
+        {
+            question: "Which sport is considered the national sport of Bhutan?",
+            options: [
+                "Football",
+                "Archery",
+                "Basketball",
+                "Cricket"
+            ],
+            answer: 1
+        },
+        {
+            question: "What traditional dress is worn by men in Bhutan?",
+            options: [
+                "Sari",
+                "Kimono",
+                "Gho",
+                "Daura Suruwal"
+            ],
+            answer: 2
+        },
+        {
+            question: "What is the traditional dress worn by women in Bhutan?",
+            options: [
+                "Kira",
+                "Chuba",
+                "Lehenga",
+                "Hanbok"
+            ],
+            answer: 0
+        },
+        {
+            question: "Which country borders Bhutan to the north?",
+            options: [
+                "India",
+                "Bangladesh",
+                "Nepal",
+                "China"
+            ],
+            answer: 3
+        },
+        {
+            question: "Bhutan officially opened television and internet in which year?",
+            options: [
+                "1995",
+                "1999",
+                "2003",
+                "2008"
+            ],
+            answer: 1
+        }
+    ]
+},
+
+            movies: {
+                title: "Movies & TV",
+                questions: [
+                    {
+                        question: "Who directed the movie 'Inception'?",
+                        options: [
+                            "Steven Spielberg",
+                            "Christopher Nolan",
+                            "James Cameron",
+                            "Quentin Tarantino"
+                        ],
+                        answer: 1
+                    },
+                    {
+                        question: "Which actor played Iron Man in the Marvel Cinematic Universe?",
+                        options: ["Chris Evans", "Chris Hemsworth", "Robert Downey Jr.", "Mark Ruffalo"],
+                        answer: 2
+                    },
+                    {
+                        question: "What is the highest-grossing film of all time?",
+                        options: ["Titanic", "Avatar", "Avengers: Endgame", "Star Wars: The Force Awakens"],
+                        answer: 2
+                    },
+                    {
+                        question: "Which TV series is set in the fictional continent of Westeros?",
+                        options: ["The Witcher", "Game of Thrones", "Vikings", "The Last Kingdom"],
+                        answer: 1
+                    },
+                    {
+                        question: "Who played Jack in the movie 'Titanic'?",
+                        options: ["Brad Pitt", "Tom Cruise", "Johnny Depp", "Leonardo DiCaprio"],
+                        answer: 3
+                    }
+                ]
+            },
+            gaming: {
+                title: "Video Games",
+                questions: [
+                    {
+                        question: "Which company created the Mario franchise?",
+                        options: ["Sega", "Nintendo", "Sony", "Microsoft"],
+                        answer: 1
+                    },
+                    {
+                        question: "What is the best-selling video game of all time?",
+                        options: ["Tetris", "Minecraft", "Grand Theft Auto V", "Wii Sports"],
+                        answer: 1
+                    },
+                    {
+                        question: "Which game features a character named 'Master Chief'?",
+                        options: ["Call of Duty", "Halo", "Doom", "Destiny"],
+                        answer: 1
+                    },
+                    {
+                        question: "In which year was the first PlayStation console released?",
+                        options: ["1992", "1994", "1996", "1998"],
+                        answer: 1
+                    },
+                    {
+                        question: "What is the name of the kingdom in 'The Legend of Zelda: Breath of the Wild'?",
+                        options: ["Hyrule", "Termina", "Skyloft", "Labrynna"],
+                        answer: 0
+                    }
+                ]
+            },
+            geography: {
+                title: "Geography",
+                questions: [
+                    {
+                        question: "What is the capital of Australia?",
+                        options: ["Sydney", "Melbourne", "Canberra", "Perth"],
+                        answer: 2
+                    },
+                    {
+                        question: "Which is the longest river in the world?",
+                        options: ["Amazon", "Nile", "Yangtze", "Mississippi"],
+                        answer: 1
+                    },
+                    {
+                        question: "What is the smallest country in the world?",
+                        options: ["Monaco", "Vatican City", "San Marino", "Liechtenstein"],
+                        answer: 1
+                    },
+                    {
+                        question: "Which desert is the largest in the world?",
+                        options: ["Sahara", "Arabian", "Gobi", "Antarctic"],
+                        answer: 3
+                    },
+                    {
+                        question: "How many continents are there?",
+                        options: ["5", "6", "7", "8"],
+                        answer: 2
+                    }
+                ]
+            },
+            sports: {
+                title: "Sports",
+                questions: [
+                    {
+                        question: "Which country has won the most FIFA World Cup titles?",
+                        options: ["Germany", "Italy", "Brazil", "Argentina"],
+                        answer: 2
+                    },
+                    {
+                        question: "How many players are on a basketball team on the court?",
+                        options: ["4", "5", "6", "7"],
+                        answer: 1
+                    },
+                    {
+                        question: "In tennis, what term is used for a score of zero?",
+                        options: ["Nil", "Zero", "Love", "Null"],
+                        answer: 2
+                    },
+                    {
+                        question: "Which sport is associated with Wimbledon?",
+                        options: ["Golf", "Tennis", "Cricket", "Rugby"],
+                        answer: 1
+                    },
+                    {
+                        question: "How many rings are on the Olympic flag?",
+                        options: ["4", "5", "6", "7"],
+                        answer: 1
+                    }
+                ]
+            }
+        };
+
+        // Game state variables
+        let currentPage = "home";
+        let currentCategory = null;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let timer = 15;
+        let timerInterval = null;
+
+        // DOM Elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinksContainer = document.getElementById('nav-links');
+        const startGameBtn = document.getElementById('start-game');
+        const categoryCards = document.querySelectorAll('.category-card');
+        const questionText = document.getElementById('question-text');
+        const currentQuestionEl = document.getElementById('current-question');
+        const totalQuestionsEl = document.getElementById('total-questions');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const timerEl = document.getElementById('timer');
+        const errorMessage = document.getElementById('error-message');
+        const playAgainBtn = document.getElementById('play-again');
+        const chooseCategoryBtn = document.getElementById('choose-category');
+        const scoreValue = document.getElementById('score-value');
+        const scoreMessage = document.getElementById('score-message');
+        const scoreDetails = document.getElementById('score-details');
+        const scoreEmoji = document.getElementById('score-emoji');
+
+        // Navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            currentPage = pageId;
+            
+            // Stop timer if leaving quiz page
+            if (pageId !== 'quiz' && timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            // Close mobile menu if open
+            closeMobileMenu();
+        }
+
+        // Mobile menu functions
+        function toggleMobileMenu() {
+            navLinksContainer.classList.toggle('active');
+            // Change icon based on menu state
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navLinksContainer.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function closeMobileMenu() {
+            navLinksContainer.classList.remove('active');
+            // Reset icon to bars
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+
+        // Initialize event listeners
+        function initEventListeners() {
+            // Mobile menu button
+            mobileMenuBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleMobileMenu();
+            });
+            
+            // Navigation links
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    showPage(page);
+                });
+            });
+            
+            // Start game button
+            startGameBtn.addEventListener('click', () => {
+                showPage('categories');
+            });
+            
+            // Category selection
+            categoryCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    currentCategory = card.getAttribute('data-category');
+                    startQuiz();
+                });
+            });
+            
+            // Quiz navigation
+            nextBtn.addEventListener('click', goToNextQuestion);
+            prevBtn.addEventListener('click', goToPreviousQuestion);
+            
+            // Results page buttons
+            playAgainBtn.addEventListener('click', () => {
+                if (currentCategory) {
+                    startQuiz();
+                } else {
+                    showPage('categories');
+                }
+            });
+            
+            chooseCategoryBtn.addEventListener('click', () => {
+                showPage('categories');
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('nav') && navLinksContainer.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+            });
+            
+            // Close mobile menu when clicking on a link
+            navLinksContainer.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    closeMobileMenu();
+                }
+            });
+            
+            // Close mobile menu on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && navLinksContainer.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+            });
+        }
+
+        // Quiz functions
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizData[currentCategory].questions.length).fill(null);
+            showPage('quiz');
+            loadQuestion();
+            startTimer();
+        }
+
+        function loadQuestion() {
+            const quiz = quizData[currentCategory];
+            const question = quiz.questions[currentQuestionIndex];
+            
+            // Update question counter
+            currentQuestionEl.textContent = currentQuestionIndex + 1;
+            totalQuestionsEl.textContent = quiz.questions.length;
+            
+            // Set question text
+            questionText.textContent = question.question;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Create option elements
+            question.options.forEach((option, index) => {
+                const optionEl = document.createElement('div');
+                optionEl.className = 'option';
+                if (userAnswers[currentQuestionIndex] === index) {
+                    optionEl.classList.add('selected');
+                }
+                optionEl.textContent = option;
+                optionEl.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionEl);
+            });
+            
+            // Update button states
+            prevBtn.disabled = currentQuestionIndex === 0;
+            prevBtn.style.opacity = currentQuestionIndex === 0 ? '0.5' : '1';
+            prevBtn.style.cursor = currentQuestionIndex === 0 ? 'not-allowed' : 'pointer';
+            nextBtn.textContent = currentQuestionIndex === quiz.questions.length - 1 ? 'Finish Quiz' : 'Next Question';
+            
+            // Hide error message
+            errorMessage.style.display = 'none';
+            
+            // Reset timer
+            resetTimer();
+        }
+
+        function selectOption(optionIndex) {
+            // Update selected option visually
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => option.classList.remove('selected'));
+            options[optionIndex].classList.add('selected');
+            
+            // Save user's answer
+            userAnswers[currentQuestionIndex] = optionIndex;
+            
+            // Hide error message if it was showing
+            errorMessage.style.display = 'none';
+        }
+
+        function goToNextQuestion() {
+            // Check if an answer is selected for current question
+            if (userAnswers[currentQuestionIndex] === null) {
+                errorMessage.style.display = 'block';
+                // Scroll to error message on mobile
+                errorMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            
+            const quiz = quizData[currentCategory];
+            
+            // If this is the last question, show results
+            if (currentQuestionIndex === quiz.questions.length - 1) {
+                showResults();
+                return;
+            }
+            
+            // Otherwise, go to next question
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function goToPreviousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+
+        function startTimer() {
+            // Clear any existing timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // Reset timer values
+            timer = 15;
+            updateTimerDisplay();
+            
+            // Start new timer
+            timerInterval = setInterval(() => {
+                timer--;
+                updateTimerDisplay();
+                
+                // Time's up - automatically move to next question
+                if (timer <= 0) {
+                    clearInterval(timerInterval);
+                    
+                    // If no answer selected, mark as unanswered
+                    if (userAnswers[currentQuestionIndex] === null) {
+                        userAnswers[currentQuestionIndex] = -1; // -1 means unanswered
+                    }
+                    
+                    // If not the last question, move to next
+                    const quiz = quizData[currentCategory];
+                    if (currentQuestionIndex < quiz.questions.length - 1) {
+                        currentQuestionIndex++;
+                        loadQuestion();
+                        startTimer();
+                    } else {
+                        showResults();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            timerEl.textContent = `${timer}s`;
+            
+            // Change color based on time remaining
+            timerEl.classList.remove('warning', 'danger');
+            if (timer <= 5) {
+                timerEl.classList.add('danger');
+            } else if (timer <= 10) {
+                timerEl.classList.add('warning');
+            }
+        }
+
+        function resetTimer() {
+            timer = 15;
+            updateTimerDisplay();
+        }
+
+        function showResults() {
+            // Clear timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            
+            // Calculate score
+            const quiz = quizData[currentCategory];
+            let correctAnswers = 0;
+            
+            userAnswers.forEach((answer, index) => {
+                if (answer === quiz.questions[index].answer) {
+                    correctAnswers++;
+                }
+            });
+            
+            const score = Math.round((correctAnswers / quiz.questions.length) * 100);
+            
+            // Update results page
+            scoreValue.textContent = `${score}%`;
+            scoreDetails.textContent = `You answered ${correctAnswers} out of ${quiz.questions.length} questions correctly.`;
+            
+            // Set appropriate message and emoji based on score
+            if (score >= 90) {
+                scoreMessage.textContent = "Outstanding! You're a genius!";
+                scoreEmoji.textContent = "🏆";
+            } else if (score >= 80) {
+                scoreMessage.textContent = "Excellent work! You really know your stuff!";
+                scoreEmoji.textContent = "🎯";
+            } else if (score >= 70) {
+                scoreMessage.textContent = "Great job! You passed with flying colors!";
+                scoreEmoji.textContent = "👍";
+            } else if (score >= 50) {
+                scoreMessage.textContent = "Good effort! Keep practicing!";
+                scoreEmoji.textContent = "🙂";
+            } else {
+                scoreMessage.textContent = "Keep learning and try again!";
+                scoreEmoji.textContent = "📚";
+            }
+            
+            // Show results page
+            showPage('results');
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initEventListeners();
+            
+            // Handle window resize for better mobile experience
+            window.addEventListener('resize', function() {
+                // Close mobile menu when resizing to larger screen
+                if (window.innerWidth > 768) {
+                    closeMobileMenu();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
